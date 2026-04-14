@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Cheng — 個人網站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS Reset & Variables ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a3a5c;
+            --primary-light: #2a5a8c;
+            --accent: #c8a45c;
+            --accent-light: #e0c882;
+            --bg: #fafaf8;
+            --bg-alt: #f0efe9;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --border: #d8d6ce;
+            --white: #ffffff;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+            --radius: 6px;
+            --transition: 0.3s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        nav .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav .nav-links a:hover { color: var(--primary); }
+
+        nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav .nav-links a:hover::after { width: 100%; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            padding: 140px 2rem 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            min-height: 90vh;
+        }
+
+        .hero-text { flex: 1; }
+
+        .hero-text .greeting {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            max-width: 520px;
+        }
+
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+        .hero-avatar {
+            flex-shrink: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .hero-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            opacity: 0.5;
+        }
+
+        /* ===== Section Common ===== */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .divider {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* ===== About Section ===== */
+        #about { background: var(--white); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .info-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--bg-alt);
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .info-list .label {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 80px;
+        }
+
+        .info-list .value { color: var(--text-light); }
+
+        /* ===== Skills Section ===== */
+        #skills { background: var(--bg); }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .skill-category h3 .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-alt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar-group { margin-bottom: 1rem; }
+
+        .skill-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-light);
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: var(--bg-alt);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 3px;
+            transition: width 1s ease;
+            width: 0;
+        }
+
+        .skill-bar-fill.animated { width: var(--width); }
+
+        /* ===== Projects Section ===== */
+        #projects { background: var(--white); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .project-thumb {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .project-thumb.t1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .project-thumb.t2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .project-thumb.t3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+
+        .project-body { padding: 1.5rem; }
+
+        .project-body h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-body p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .tag {
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-alt);
+            border-radius: 20px;
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+
+        /* ===== Timeline Section ===== */
+        #experience { background: var(--bg); }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 0.15rem;
+        }
+
+        .timeline-item .org {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== Contact Section ===== */
+        #contact { background: var(--white); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .contact-detail .icon-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-alt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+        .form-row { display: flex; gap: 1rem; }
+
+        .form-group { flex: 1; display: flex; flex-direction: column; }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(26,58,92,0.08);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 120px; }
+
+        .btn-submit {
+            align-self: flex-start;
+            padding: 0.8rem 2.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+
+        /* ===== Scroll Animations ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 100px;
+                gap: 2rem;
+                min-height: auto;
+            }
+
+            .hero-avatar { width: 180px; height: 180px; font-size: 3.5rem; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-text .subtitle { max-width: 100%; }
+            .hero-buttons { justify-content: center; }
+
+            .about-grid,
+            .contact-grid { grid-template-columns: 1fr; }
+
+            .form-row { flex-direction: column; }
+
+            .nav-links { display: none; }
+
+            .hamburger { display: flex; }
+
+            nav.mobile-open .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 1rem 2rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+
+            .skills-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="#" class="logo">S. Cheng</a>
+        <ul class="nav-links">
+            <li><a href="#about">關於我</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#projects">專案</a></li>
+            <li><a href="#experience">經歷</a></li>
+            <li><a href="#contact">聯絡</a></li>
+        </ul>
+        <button class="hamburger" onclick="document.getElementById('navbar').classList.toggle('mobile-open')" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+    <div class="hero-text">
+        <p class="greeting">WELCOME</p>
+        <h1>你好，我是 Sunny Cheng</h1>
+        <p class="subtitle">
+            熱衷於探索與創新，致力於將所學應用於實際專案。
+            歡迎來到我的個人網站，在這裡你可以更認識我。
+        </p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">查看我的作品</a>
+            <a href="#contact" class="btn btn-outline">與我聯絡</a>
+        </div>
+    </div>
+    <div class="hero-avatar">SC</div>
+</header>
+
+<!-- About Section -->
+<section id="about">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <h2>關於我</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="about-grid fade-in">
+            <div class="about-text">
+                <p>
+                    我是 Sunny Cheng，目前就讀於東吳大學。對於學習新知識充滿熱忱，
+                    喜歡透過實作來深化理論知識，並持續精進自身的專業能力。
+                </p>
+                <p>
+                    在學期間，我積極參與各類專案與活動，培養了團隊合作、問題解決以及
+                    獨立思考的能力。我相信持續學習和跨領域探索是自我成長的關鍵。
+                </p>
+            </div>
+            <div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">姓名</span>
+                        <span class="value">Sunny Cheng</span>
+                    </li>
+                    <li>
+                        <span class="label">學校</span>
+                        <span class="value">東吳大學 Soochow University</span>
+                    </li>
+                    <li>
+                        <span class="label">Email</span>
+                        <span class="value">13115212@scu.edu.tw</span>
+                    </li>
+                    <li>
+                        <span class="label">所在地</span>
+                        <span class="value">台灣 Taiwan</span>
+                    </li>
+                    <li>
+                        <span class="label">興趣</span>
+                        <span class="value">程式開發、閱讀、探索新技術</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <h2>專業技能</h2>
+            <div class="divider"></div>
+            <p>以下是我在各領域的技能程度</p>
+        </div>
+        <div class="skills-grid fade-in">
+            <div class="skill-category">
+                <h3><span class="icon">&#128187;</span> 程式語言</h3>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>Python</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 85%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>JavaScript</span><span>75%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 75%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>HTML / CSS</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 80%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>Java</span><span>65%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 65%"></div></div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="icon">&#128295;</span> 工具與框架</h3>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>Git / GitHub</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 80%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>React</span><span>60%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 60%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>Node.js</span><span>55%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 55%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>SQL / Database</span><span>70%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 70%"></div></div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><span class="icon">&#127891;</span> 軟實力</h3>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>團隊合作</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 90%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>問題解決</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 85%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>簡報表達</span><span>75%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 75%"></div></div>
+                </div>
+                <div class="skill-bar-group">
+                    <div class="skill-bar-label"><span>專案管理</span><span>70%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" style="--width: 70%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <h2>專案作品</h2>
+            <div class="divider"></div>
+            <p>精選過去參與或獨立完成的專案</p>
+        </div>
+        <div class="projects-grid fade-in">
+            <div class="project-card">
+                <div class="project-thumb t1">&#128202;</div>
+                <div class="project-body">
+                    <h3>資料分析儀表板</h3>
+                    <p>使用 Python 與視覺化套件，建立互動式資料分析儀表板，呈現銷售數據的趨勢與洞察。</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Plotly</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-thumb t2">&#127760;</div>
+                <div class="project-body">
+                    <h3>個人部落格網站</h3>
+                    <p>從零開始設計與開發個人部落格，支援文章管理、標籤分類及響應式設計。</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-thumb t3">&#129302;</div>
+                <div class="project-body">
+                    <h3>智慧客服聊天機器人</h3>
+                    <p>整合 NLP 技術開發自動問答系統，可應用於電商平台的顧客服務場景。</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Timeline Section -->
+<section id="experience">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <h2>經歷時間軸</h2>
+            <div class="divider"></div>
+            <p>我的學習與成長歷程</p>
+        </div>
+        <div class="timeline fade-in">
+            <div class="timeline-item">
+                <div class="timeline-date">2023 — 至今</div>
+                <h3>東吳大學</h3>
+                <p class="org">在學期間</p>
+                <p>就讀於東吳大學，積極修習專業課程並參與各類學術與課外活動，持續拓展知識視野。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2024 夏季</div>
+                <h3>實習經歷</h3>
+                <p class="org">科技公司</p>
+                <p>參與軟體開發團隊的日常工作，負責前端功能開發與測試，學習業界實際開發流程。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2024</div>
+                <h3>專題研究</h3>
+                <p class="org">校內專題</p>
+                <p>與團隊成員合作完成畢業專題，運用所學技術解決實際問題，獲得師長肯定。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2023</div>
+                <h3>社團幹部</h3>
+                <p class="org">校內社團</p>
+                <p>擔任社團幹部期間，負責活動規劃與執行，培養了領導力與溝通協調能力。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <h2>與我聯絡</h2>
+            <div class="divider"></div>
+            <p>歡迎透過以下方式聯繫我</p>
+        </div>
+        <div class="contact-grid fade-in">
+            <div class="contact-info">
+                <h3>Let's Connect</h3>
+                <p>如果你對我的作品感興趣，或是有任何合作機會，歡迎隨時與我聯繫！</p>
+                <div class="contact-detail">
+                    <span class="icon-circle">&#9993;</span>
+                    <span>13115212@scu.edu.tw</span>
+                </div>
+                <div class="contact-detail">
+                    <span class="icon-circle">&#127891;</span>
+                    <span>東吳大學 Soochow University</span>
+                </div>
+                <div class="contact-detail">
+                    <span class="icon-circle">&#128205;</span>
+                    <span>台灣 Taiwan</span>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" placeholder="請輸入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="請輸入您的 Email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">主旨</label>
+                    <input type="text" id="subject" placeholder="請輸入主旨">
+                </div>
+                <div class="form-group">
+                    <label for="message">訊息</label>
+                    <textarea id="message" placeholder="請輸入您的訊息..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">送出訊息</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="social-links">
+        <a href="#" title="GitHub">GH</a>
+        <a href="#" title="LinkedIn">LI</a>
+        <a href="mailto:13115212@scu.edu.tw" title="Email">&#9993;</a>
+    </div>
+    <p>&copy; 2026 Sunny Cheng. All rights reserved.</p>
+</footer>
+
+<script>
+    // Scroll animation observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // Animate skill bars when visible
+                entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    bar.classList.add('animated');
+                });
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 20) {
+            nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+        } else {
+            nav.style.boxShadow = 'none';
+        }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navbar').classList.remove('mobile-open');
+        });
+    });
+
+    // Form submit handler
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.btn-submit');
+        btn.textContent = '已送出！感謝您的訊息';
+        btn.style.background = '#27ae60';
+        setTimeout(() => {
+            btn.textContent = '送出訊息';
+            btn.style.background = '';
+            e.target.reset();
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
