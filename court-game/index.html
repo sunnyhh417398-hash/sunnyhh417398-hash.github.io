@@ -243,6 +243,50 @@ input[type=range]{width:100%;height:44px;accent-color:var(--grape)}
 </div></section>
 
 <style>
+.why{border-top:2px dashed var(--line)}
+.why h2{font-size:clamp(22px,3vw,28px);margin-bottom:12px}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wcard{background:var(--card);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.whead{display:flex;align-items:center;gap:12px}
+.whead svg{width:56px;height:56px;flex:none}
+.wcard h3{font-size:20px}
+.wcard ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:16px;line-height:1.6}
+.wcard li::marker{color:var(--grape)}
+.wcard b{font-weight:400;color:var(--grape)}
+:root[data-theme=dark] .wcard b{color:var(--sun)}
+</style>
+<section class="band why"><div class="wrap">
+<h2>為什麼憲法法庭？</h2>
+<div class="wgrid">
+<article class="wcard">
+<div class="whead"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#5b3cc4" opacity=".15"/><path d="M32 12v38M18 50h28" stroke="#5b3cc4" stroke-width="3" stroke-linecap="round"/><path d="M14 22h36" stroke="#5b3cc4" stroke-width="3" stroke-linecap="round"/><path d="M14 22l-6 14h12zM50 22l-6 14h12z" fill="#ffd23f" stroke="#5b3cc4" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="12" r="4" fill="#5b3cc4"/></svg><h3>憲法法庭為什麼重要</h3></div>
+<ul>
+<li>憲法是國家最重要的規則，保護每個人的<b>自由、平等</b>和<b>打官司的權利</b>。</li>
+<li>政府訂的法律、法院的判決，有時可能違反憲法。憲法法庭就像裁判，檢查這些規則有沒有「犯規」。</li>
+<li>一般人打官司打到最後，還是覺得權利被侵害時，憲法法庭是<b>最後一個</b>可以求助的地方。</li>
+</ul>
+</article>
+<article class="wcard">
+<div class="whead"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e8503d" opacity=".15"/><rect x="10" y="22" width="16" height="20" rx="5" fill="none" stroke="#5b3cc4" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="38" y="22" width="16" height="20" rx="5" fill="none" stroke="#5b3cc4" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="8" y="42" width="48" height="6" rx="3" fill="#5b3cc4"/><path d="M28 18l8 8M36 18l-8 8" stroke="#e8503d" stroke-width="3.5" stroke-linecap="round"/></svg><h3>它現在遇到的困境</h3></div>
+<ul>
+<li>大法官應該有 <b>15 位</b>，2024 年 10 月有 7 位退休後，只剩 <b>8 位</b>。</li>
+<li>補人要總統推薦、立法院同意。總統推薦了兩次共 14 位，都沒有通過，到現在還沒有第三次推薦。</li>
+<li>立法院又規定至少 10 位才能判決，法庭停了 <b>417 天</b>。後來 5 位大法官決定繼續開庭，另外 3 位認為這樣不合規定，意見分成兩邊。</li>
+</ul>
+</article>
+<article class="wcard">
+<div class="whead"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffd23f" opacity=".3"/><circle cx="26" cy="22" r="8" fill="#ffd7b5"/><path d="M14 52q0-16 12-16t12 16z" fill="#ff6b57"/><rect x="38" y="30" width="16" height="12" rx="3" fill="#ffd23f" stroke="#231942" stroke-width="2"/><path d="M42 36h8" stroke="#231942" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="22" r="1.5" fill="#231942"/><circle cx="29" cy="22" r="1.5" fill="#231942"/><path d="M23 27h6" stroke="#231942" stroke-width="1.8" stroke-linecap="round"/></svg><h3>對人民的影響</h3></div>
+<ul>
+<li><b>等很久</b>：排隊的案子九成以上，是一般人送來的。</li>
+<li><b>被擋在門外</b>：2024 年 11 月到 2025 年 11 月，1,788 件結案中，有 1,761 件被說「不受理」。</li>
+<li><b>還沒結束</b>：等到的判決，有人質疑算不算數；2027 年 9 月 30 日還有 4 位大法官要退休。</li>
+</ul>
+</article>
+</div>
+</div></section>
+
+<style>
 .src{font-size:14px;color:var(--soft);border-top:2px dashed var(--line)}
 .src h3{font-size:19px;color:var(--ink);margin-bottom:8px}
 .src ul{margin:0;padding-left:1.2em;columns:2 300px;column-gap:32px}
